@@ -22,8 +22,8 @@
 #include "postgres.h"
 
 /* check that we are compiling for the right postgres version */
-#if PG_VERSION_NUM < 170000 || PG_VERSION_NUM >= 180000
-#error wrong Postgresql version this branch is only for 17.
+#if PG_VERSION_NUM < 180000 || PG_VERSION_NUM >= 190000
+#error wrong Postgresql version this branch is only for 18.
 #endif
 
 
@@ -43,6 +43,8 @@
 #include "catalog/pg_type.h"
 #include "commands/defrem.h"
 #include "commands/explain.h"
+#include "commands/explain_state.h"
+#include "commands/explain_format.h"
 #include "foreign/fdwapi.h"
 #include "foreign/foreign.h"
 #include "miscadmin.h"
@@ -794,6 +796,7 @@ redisGetForeignPaths(PlannerInfo *root,
 			 create_foreignscan_path(root, baserel,
 									 NULL,      /* default pathtarget */
 									 baserel->rows,
+									 0,			/* disabled_nodes */
 									 startup_cost,
 									 total_cost,
 									 NIL,		/* no pathkeys */
